@@ -22,9 +22,14 @@ app = FastAPI(title="CertiGuard AI")
 # Tesseract OCR path – override with TESSERACT_CMD environment variable
 # if the executable lives somewhere other than the default Windows location.
 # ---------------------------------------------------------------------------
+import shutil
+
 _tesseract_default = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-pytesseract.pytesseract.tesseract_cmd = os.environ.get(
-    "TESSERACT_CMD", _tesseract_default
+
+pytesseract.pytesseract.tesseract_cmd = (
+    os.environ.get("TESSERACT_CMD")
+    or shutil.which("tesseract")
+    or _tesseract_default
 )
 
 # ---------------------------------------------------------------------------
