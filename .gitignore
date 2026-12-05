@@ -1,0 +1,26 @@
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Machine learning
+*.h5
+*.keras
+*.pkl
+
+# Uploaded files
+backend/uploads/
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
