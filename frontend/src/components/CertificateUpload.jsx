@@ -308,14 +308,20 @@ export default function CertificateUpload() {
       });
 
       if (!response.ok) {
-        let data;
-        try {
-          data = await response.json();
-        } catch {
-          throw new Error("The server returned an unreadable response.");
-        }
-        throw new Error(data?.detail ?? `Server error (HTTP ${response.status}).`);
-      }
+  const responseText = await response.text();
+
+  let errorMessage = responseText || `Server error (HTTP ${response.status})`;
+
+  try {
+    const errorData = JSON.parse(responseText);
+    errorMessage =
+      errorData.detail || errorData.message || errorMessage;
+  } catch {
+    // Keep the original response text
+  }
+
+  throw new Error(errorMessage);
+}
 
       if (!response.body) {
         throw new Error("The server did not provide a processing progress stream.");
