@@ -1,6 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/upload-certificate`;
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+const API_URL = `${API_BASE_URL}/upload-certificate`;
 
 const ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
 const MAX_SIZE_MB = 10;
